@@ -23,7 +23,9 @@ internal class Program
 
             if (command == "0")
                 break;
-        }
+			if (command == "3")
+				DeleteNote(notes);
+		}
     }
 	static void AddNote(List<string> notes)
 	{
@@ -38,5 +40,27 @@ internal class Program
 
 		notes.Add(text);
 		Console.WriteLine("Заметка добавлена.");
+	}
+	static void DeleteNote(List<string> notes)
+	{
+		if (notes.Count == 0)
+		{
+			Console.WriteLine("Список заметок пуст.");
+			return;
+		}
+
+		ShowNotes(notes);
+		Console.Write("Номер заметки для удаления: ");
+
+		if (int.TryParse(Console.ReadLine(), out int number) &&
+			number >= 1 && number <= notes.Count)
+		{
+			notes.RemoveAt(number - 1);
+			Console.WriteLine("Заметка удалена.");
+		}
+		else
+		{
+			Console.WriteLine("Неверный номер.");
+		}
 	}
 }
