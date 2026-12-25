@@ -27,15 +27,26 @@ internal class Program
                 break;
 			if (command == "3")
 				DeleteNote(notes);
+<<<<<<< HEAD
 			if (command == "1")
 				AddNote(notes);
 
 			if (command == "2")
 				ShowNotes(notes);
+=======
+			if (command == "4")
+				SearchNotes(notes);
+			if (command == "3")
+				DeleteNote(notes);
+
+			if (command == "4")
+				SearchNotes(notes);
+>>>>>>> origin/feature/search-notes
 
 			// ОБРАБОТКА МЕНЮ
 		}
 	}
+<<<<<<< HEAD
 	static void ShowNotes(List<string> notes)
 	{
 		if (notes.Count == 0)
@@ -46,6 +57,30 @@ internal class Program
 
 		for (int i = 0; i < notes.Count; i++)
 			Console.WriteLine($"{i + 1}. {notes[i]}");
+=======
+	static void SearchNotes(List<string> notes)
+	{
+		Console.Write("Введите текст для поиска: ");
+		string? query = Console.ReadLine();
+
+		if (string.IsNullOrWhiteSpace(query))
+		{
+			Console.WriteLine("Введите непустой текст.");
+			return;
+		}
+
+		var found = notes.FindAll(note =>
+			note.Contains(query, StringComparison.OrdinalIgnoreCase));
+
+		if (found.Count == 0)
+		{
+			Console.WriteLine("Совпадений нет.");
+			return;
+		}
+
+		foreach (string note in found)
+			Console.WriteLine(note);
+>>>>>>> origin/feature/search-notes
 	}
 	static void AddNote(List<string> notes)
 	{
