@@ -20,13 +20,33 @@ internal class Program
 
             if (command == "1")
     		AddNote(notes);
+			if (command == "2")
+				ShowNotes(notes);
 
-            if (command == "0")
+			if (command == "0")
                 break;
 			if (command == "3")
 				DeleteNote(notes);
+			if (command == "1")
+				AddNote(notes);
+
+			if (command == "2")
+				ShowNotes(notes);
+
+			// ОБРАБОТКА МЕНЮ
 		}
-    }
+	}
+	static void ShowNotes(List<string> notes)
+	{
+		if (notes.Count == 0)
+		{
+			Console.WriteLine("Список заметок пуст.");
+			return;
+		}
+
+		for (int i = 0; i < notes.Count; i++)
+			Console.WriteLine($"{i + 1}. {notes[i]}");
+	}
 	static void AddNote(List<string> notes)
 	{
 		Console.Write("Введите текст заметки: ");
