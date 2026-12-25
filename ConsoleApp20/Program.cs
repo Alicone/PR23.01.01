@@ -27,8 +27,15 @@ internal class Program
                 break;
 			if (command == "3")
 				DeleteNote(notes);
+			if (command == "1")
+				AddNote(notes);
+
+			if (command == "2")
+				ShowNotes(notes);
+
+			// ОБРАБОТКА МЕНЮ
 		}
-    }
+	}
 	static void ShowNotes(List<string> notes)
 	{
 		if (notes.Count == 0)
