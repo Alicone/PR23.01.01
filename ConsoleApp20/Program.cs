@@ -25,8 +25,40 @@ internal class Program
                 break;
 			if (command == "3")
 				DeleteNote(notes);
+			if (command == "4")
+				SearchNotes(notes);
+			if (command == "3")
+				DeleteNote(notes);
+
+			if (command == "4")
+				SearchNotes(notes);
+
+			// ОБРАБОТКА МЕНЮ
 		}
-    }
+	}
+	static void SearchNotes(List<string> notes)
+	{
+		Console.Write("Введите текст для поиска: ");
+		string? query = Console.ReadLine();
+
+		if (string.IsNullOrWhiteSpace(query))
+		{
+			Console.WriteLine("Введите непустой текст.");
+			return;
+		}
+
+		var found = notes.FindAll(note =>
+			note.Contains(query, StringComparison.OrdinalIgnoreCase));
+
+		if (found.Count == 0)
+		{
+			Console.WriteLine("Совпадений нет.");
+			return;
+		}
+
+		foreach (string note in found)
+			Console.WriteLine(note);
+	}
 	static void AddNote(List<string> notes)
 	{
 		Console.Write("Введите текст заметки: ");
