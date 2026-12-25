@@ -1,10 +1,42 @@
-﻿namespace ConsoleApp20
+﻿using System;
+using System.Collections.Generic;
+
+internal class Program
 {
-    internal class Program
+    static void Main()
     {
-        static void Main(string[] args)
+        var notes = new List<string>();
+
+        while (true)
         {
-            Console.WriteLine("Hello, World!");
+            Console.WriteLine("\n1 — Добавить заметку");
+            Console.WriteLine("2 — Показать заметки");
+            Console.WriteLine("3 — Удалить заметку");
+            Console.WriteLine("4 — Найти заметку");
+            Console.WriteLine("0 — Выход");
+            Console.Write("Выберите действие: ");
+
+            string? command = Console.ReadLine();
+
+            if (command == "1")
+    		AddNote(notes);
+
+            if (command == "0")
+                break;
         }
     }
+	static void AddNote(List<string> notes)
+	{
+		Console.Write("Введите текст заметки: ");
+		string? text = Console.ReadLine();
+
+		if (string.IsNullOrWhiteSpace(text))
+		{
+			Console.WriteLine("Заметка не может быть пустой.");
+			return;
+		}
+
+		notes.Add(text);
+		Console.WriteLine("Заметка добавлена.");
+	}
 }
